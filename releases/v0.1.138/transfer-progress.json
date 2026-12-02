@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "planSha256": "02cbda45c8a3d40ca5ec4daf5f0baca81a2e213a2d5a0a0900c41b4b844915da",
+  "sourceCommit": "0a9850808595289af1b35a775cb221dfc31e84fe",
+  "previousHead": "19063aa60a20bf632ff5a972a8364100512b341b",
+  "stage": "transfer-incomplete",
+  "present": 65,
+  "total": 70,
+  "committedPaths": [
+    {
+      "path": "packages/v0.1.138/transfer/master-000.bin",
+      "sha": "2849885fe0617b39e9b1d5c90ad47c202124015f",
+      "size": 1800000
+    },
+    {
+      "path": "packages/v0.1.138/transfer/master-001.bin",
+      "sha": "fb048affeabe5157588aa402aac43c7ecb4aced5",
+      "size": 3491
+    },
+    {
+      "path": "packages/v0.1.138/transfer/master-031.bin",
+      "sha": "382c1c918b699e6287a4d9669f538bb9ab79fc83",
+      "size": 1800000
+    },
+    {
+      "path": "packages/v0.1.138/transfer/master-032.bin",
+      "sha": "93a0aad0bfb3cdd6cc2c20d929d1b408a44d594b",
+      "size": 1466
+    }
+  ],
+  "archiveVerified": false,
+  "signingRequestSent": false
+}
