@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "595096c94a7914f6fc12279cea765a3db47007a7714ae20dcfed3abb40faa682",
+    "reference": "2026-12-02 KST: Master explicitly authorized paired Master/User v0.1.138 distribution and a single signing request for approved AMOVINA REVIEW33.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
