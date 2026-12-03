@@ -1,8 +1,8 @@
 {
   "schema": 2,
   "state": "completed",
-  "version": "0.1.138",
-  "sequence": 110,
+  "version": "0.1.139",
+  "sequence": 111,
   "profiles": [
     "master",
     "user"
@@ -28,7 +28,7 @@
     "movingChannel": true,
     "anonymous": true,
     "attempts": 1,
-    "elapsedSeconds": 0.515
+    "elapsedSeconds": 1.359
   },
   "applyRollbackProfiles": [
     "master",
@@ -37,6 +37,6 @@
   "firstPublicInstallProfiles": [],
   "settingsAndResultsPreserved": true,
   "updateMode": "online",
-  "runUrl": "https://github.com/YoubinNa/TRADE-OPERATIONS-SUITE-UPDATES/actions/runs/46808901334",
+  "runUrl": "https://github.com/YoubinNa/TRADE-OPERATIONS-SUITE-UPDATES/actions/runs/47021136177",
   "userPcVerified": false
 }
