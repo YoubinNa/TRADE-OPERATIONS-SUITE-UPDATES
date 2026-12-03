@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "b4c41641965c2caf10a20111888658aaec4342d50e8635aafc221703c106379e",
+    "reference": "Master explicit approval on 2026-12-03 KST for AMOGREEN VINA stock V1.0.15 paired v0.1.139 update distribution and one signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
