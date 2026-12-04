@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "d3ce53787973beb6b034a22aebb21028e2734f2030448f66eb6a2552f2073eaf",
+    "reference": "2026-12-04 KST: Master requested paired Master and User integration and deployment of AMOGREEN VINA V1.0.16, using the matched handoff evidence.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
