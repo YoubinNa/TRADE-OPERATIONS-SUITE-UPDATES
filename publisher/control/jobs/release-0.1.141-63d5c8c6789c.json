@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "46e77f5e6e5bc21ee620616f29778660eb77bbb98cad453c3fab6e19e339c39f",
+    "reference": "Master instructed in this chat on 2026-12-06 KST: after completing the import/export module and home chart update, send the paired update through deployment staging and the Master Signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
