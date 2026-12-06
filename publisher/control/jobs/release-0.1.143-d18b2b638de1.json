@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "66ce0de8eb5c1a1ca0eba4e02ba961ea6294ee252aa318c64694518151b2622f",
+    "reference": "Master explicitly approved the logistics cost summary integration on 2026-12-07 KST for synchronized Master and User update distribution and one Master Signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
