@@ -1,13 +1,5 @@
 {
   "schema": 1,
-  "paused": false,
-  "releaseAuthorization": {
-    "candidateFileSha256": "4f197c4b6f6f0a6c24668a14e5cbf2f0f906c8b021daced4dc5eb98049a7fd16",
-    "reference": "Master explicitly approved the trade performance Other hover fix on 2026-12-06 KST for synchronized Master and User update staging and one Master Signing request.",
-    "allowedStages": [
-      "public-stage",
-      "preflight",
-      "activate"
-    ]
-  }
+  "paused": true,
+  "releaseAuthorization": null
 }
