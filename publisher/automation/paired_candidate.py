@@ -2,6 +2,7 @@
 import base64,json,os,re,shutil,subprocess,time,urllib.request,zipfile
 from datetime import datetime,timezone
 from pathlib import Path
+from urllib.error import HTTPError
 from verify import require,sha,strict_json,signature,archive,REPO,KEY_ID,catalog_identity
 ROOT=Path(__file__).resolve().parents[2]
 RUNTIME_URL='https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/06fb6ad8-1976-4e78-9ceb-3ae170edebde/MicrosoftEdgeWebView2RuntimeInstallerX64.exe'
@@ -155,11 +156,84 @@ def restore_pair(s):
   else:require(data[:2]==b'MZ','Setup PE required')
   outputs.append(target)
  return outputs
-def release_assets_match(release,s):
- expected={Path(x['path']).name:(x['bytes'],x['sha256']) for x in s['assets']}|{x['name']:(x['bytes'],x['sha256']) for x in s['installers']}|{n:(a['bytes'],a['sha256']) for n,a in sidecar_assets(s).items()}
- require(not release['draft'] and len(release['assets'])==len(expected),'All paired release assets required')
- for asset in release['assets']:
-  require(asset['name'] in expected and (asset['size'],asset['digest'])==(expected[asset['name']][0],'sha256:'+expected[asset['name']][1]),'Paired release asset differs')
+def checked_asset_names(assets, s):
+    expected = {Path(x['path']).name: (x['bytes'], x['sha256']) for x in s['assets']}
+    expected.update({x['name']: (x['bytes'], x['sha256']) for x in s['installers']})
+    expected.update({name: (x['bytes'], x['sha256']) for name, x in sidecar_assets(s).items()})
+    seen = set()
+    for asset in assets:
+        name = asset['name']
+        require(name in expected and name not in seen, 'Unexpected or duplicate release asset')
+        size, digest = expected[name]
+        require(asset['size'] == size and asset['digest'] == 'sha256:' + digest, 'Paired release asset differs')
+        seen.add(name)
+    return seen
+
+def release_assets_match(release, s):
+    require(not release['draft'], 'Published candidate required')
+    require(checked_asset_names(release['assets'], s) == set(asset_hashes(s)), 'All paired release assets required')
+
+def release_api(path, method='GET', fields=None):
+    url = 'https://api.github.com/repos/' + REPO + '/releases' + path
+    data = json.dumps(fields).encode() if fields is not None else None
+    request = urllib.request.Request(url, data=data, method=method, headers={'Content-Type': 'application/json'})
+    request.add_unredirected_header('Authorization', 'Bearer ' + os.environ['GH_TOKEN'])
+    with urllib.request.urlopen(request, timeout=90) as response:
+        return strict_json(response.read())
+
+def upload_asset(release_id, path):
+    url = f'https://uploads.github.com/repos/{REPO}/releases/{release_id}/assets?name={path.name}'
+    content_type = {'.gz': 'application/gzip', '.zip': 'application/zip', '.json': 'application/json'}.get(path.suffix, 'application/octet-stream')
+    request = urllib.request.Request(url, data=path.read_bytes(), headers={'Content-Type': content_type})
+    request.add_unredirected_header('Authorization', 'Bearer ' + os.environ['GH_TOKEN'])
+    with urllib.request.urlopen(request, timeout=180) as response:
+        return strict_json(response.read())
+
+def stage_release_assets(s, outputs, commit, notes):
+    tag = 'v' + s['version']
+    title = 'Master / User ' + tag + ' Beta — signing candidate'
+    # A draft has no published tag. Recover only the exact draft for this paired release.
+    matches = [x for x in release_api('?per_page=5') if x['tag_name'] == tag]
+    require(len(matches) <= 1, 'Ambiguous paired release')
+    release = matches[0] if matches else release_api('', 'POST', dict(
+        tag_name=tag, target_commitish=commit, name=title, body=notes, draft=True, prerelease=True))
+    if not release['draft']:
+        release_assets_match(release, s)
+        return
+    release_id = release['id']
+    require(type(release_id) is int and release_id > 0, 'Invalid draft identity')
+    endpoint = '/' + str(release_id)
+    def checked_draft(row):
+        require(row['draft'] and row['prerelease'] and row['tag_name'] == tag and row['id'] == release_id
+                and row['target_commitish'] == commit and row['name'] == title
+                and (row['body'] or '').strip() == notes.strip(), 'Draft differs from pinned candidate')
+        return checked_asset_names(row['assets'], s)
+
+    # Pace writes individually. A throttled request leaves the verified prefix in the draft.
+    uploaded = checked_draft(release)
+    for path in outputs:
+        if path.name in uploaded:
+            continue
+        for attempt in range(3):
+            time.sleep(1)
+            try:
+                asset = upload_asset(release_id, path)
+                require(checked_asset_names([asset], s) == {path.name}, 'Uploaded asset differs')
+                break
+            except HTTPError as error:
+                if attempt == 2 or error.code not in (403, 429):
+                    raise
+                delay = error.headers.get('Retry-After')
+                if not delay and b'rate limit' not in error.read().lower():
+                    raise
+                time.sleep(max(60 * 2 ** attempt, int(delay or 0)))
+                uploaded = checked_draft(release_api(endpoint))
+                if path.name in uploaded:
+                    break
+    require(checked_draft(release_api(endpoint)) == set(asset_hashes(s)), 'Incomplete paired draft')
+    published = release_api(endpoint, 'PATCH', dict(draft=False, prerelease=True, make_latest='false'))
+    release_assets_match(published, s)
+
 def stage_pair(s):
  from candidate import check_predecessor,check_slot,commit
  validate_pair(s);_,previous,_=signature((ROOT/'updates/stable-longterm.signed.json').read_bytes());check_predecessor(s,previous)
@@ -175,7 +249,7 @@ def stage_pair(s):
   data=dict(commit=run('git','rev-parse','HEAD'),assetSha256=asset_hashes(s));write(identity,data);commit([identity.relative_to(ROOT).as_posix()],f"release: pin exact paired v{s['version']} assets")
  existing=subprocess.run(['gh','api',f"repos/{REPO}/releases/tags/v{s['version']}"],cwd=ROOT,capture_output=True)
  if existing.returncode==0:release_assets_match(strict_json(existing.stdout),s)
- else:run('gh','release','create','v'+s['version'],*outputs,'--target',data['commit'],'--title','Master / User v'+s['version']+' Beta — signing candidate','--notes-file',folder/'NOTES.md','--prerelease','--latest=false')
+ else:stage_release_assets(s,outputs,data['commit'],(folder/'NOTES.md').read_text(encoding='utf-8'))
 def compiler():
  dotnet=shutil.which('dotnet');candidates=[]
  for line in run(dotnet,'--list-sdks').splitlines():

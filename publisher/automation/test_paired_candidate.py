@@ -144,6 +144,33 @@ class Pair(unittest.TestCase):
  def test_missing_release_asset(self):
   assets=[dict(name=Path(x['path']).name,size=x['bytes'],digest='sha256:'+x['sha256']) for x in self.s['assets']]+[dict(name=x['name'],size=x['bytes'],digest='sha256:'+x['sha256']) for x in self.s['installers']];r=dict(draft=False,assets=assets);release_assets_match(r,self.s);r['assets'].pop()
   with self.assertRaises(ValueError):release_assets_match(r,self.s)
+ def test_resume_paced_draft_after_throttle(self):
+  commit='a'*40
+  tag='v'+self.s['version']
+  files=[Path(x['path']) for x in self.s['assets']]
+  self.s['installers']=[]
+  assets=[dict(name=f.name,size=x['bytes'],digest='sha256:'+x['sha256']) for f,x in zip(files,self.s['assets'])]
+  draft=dict(id=17,tag_name=tag,name='Master / User '+tag+' Beta — signing candidate',
+             target_commitish=commit,body='Notes',draft=True,prerelease=True,assets=assets[:1])
+  def api(path,method='GET',fields=None):
+   if method=='PATCH':
+    self.assertEqual(path,'/17')
+    self.assertFalse(fields['draft'])
+    self.assertTrue(fields['prerelease'])
+    return dict(draft,draft=False)
+   return [draft] if path.startswith('?') else draft
+  def upload(release_id,path):
+   self.assertEqual((release_id,path),(17,files[1]))
+   draft['assets'].append(assets[1])
+   raise paired_candidate.HTTPError('fixture',403,'throttled',{'Retry-After':'65'},None)
+  with patch.object(paired_candidate,'release_api',side_effect=api), patch.object(paired_candidate,'upload_asset',side_effect=upload) as send, patch.object(paired_candidate.time,'sleep') as pause:
+   paired_candidate.stage_release_assets(self.s,files,commit,'Notes')
+   send.assert_called_once()
+   pause.assert_any_call(65)
+   draft['assets'][0]['digest']='sha256:'+'0'*64
+   with self.assertRaises(ValueError):
+    paired_candidate.stage_release_assets(self.s,files,commit,'Notes')
+   send.assert_called_once()
  def test_transfer_tamper(self):
   with tempfile.TemporaryDirectory() as t:
    folder=Path(t);raw=b'synthetic';(folder/'user-package-000.b64').write_bytes(base64.b64encode(raw));p=dict(name='user-package-000.b64',bytes=len(raw),sha256=sha(raw));r=dict(profile='user',kind='package',parts=[p],transferBytes=len(raw),transferSha256=sha(raw));self.assertEqual(decode_parts(folder,r),raw);(folder/p['name']).write_bytes(base64.b64encode(b'changed'))
