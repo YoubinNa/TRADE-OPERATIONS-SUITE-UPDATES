@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "473d2a80bc4c9a54f70b5d09d2a00664c83b2b18ef6b25a01da43db5aaf8d193",
+    "reference": "Master explicitly approved the verified Vietnam logistics monthly closing workbook diagnostics for paired Master and User update distribution and one signing request on 2026-12-09 KST.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
