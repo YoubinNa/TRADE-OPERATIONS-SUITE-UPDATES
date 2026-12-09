@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "adce40b4ae012ef04d2d64c9cc0e9aca5f1b349ac2edc3eb99cbca2b3a94882f",
+    "reference": "2026-12-09 KST: Master requested integration of dashboard commit 8829a64 and an update deployment after Windows validation of text dates, duplicate blocking and User reads. The standard paired Master/User deployment uses one Master Signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
