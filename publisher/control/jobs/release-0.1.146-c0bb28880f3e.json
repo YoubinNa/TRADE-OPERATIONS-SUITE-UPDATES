@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "2b23fcb5af796bcb8d226cbc4dafbc399704ecb94d7e0892cd4008277b0db901",
+    "reference": "2026-12-13 KST: The owner approved the work categories as reviewed and explicitly requested GitHub recording, Master and User update deployment and a paired signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
