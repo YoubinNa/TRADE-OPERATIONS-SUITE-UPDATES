@@ -1,13 +1,5 @@
 {
   "schema": 1,
-  "paused": false,
-  "releaseAuthorization": {
-    "candidateFileSha256": "ab1ced9c3540d1dd89809a3cfefbd687bb40d670d4641ac7859a56150d619793",
-    "reference": "2026-12-14 KST: Owner requested the December 14 logistics cost summary replacement, integrated verification and program update. Standard paired Master and User update with one manual signing request.",
-    "allowedStages": [
-      "public-stage",
-      "preflight",
-      "activate"
-    ]
-  }
+  "paused": true,
+  "releaseAuthorization": null
 }
