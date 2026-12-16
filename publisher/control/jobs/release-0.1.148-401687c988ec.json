@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "35d4aae6e9aa5688630ceb33da953c7c7bd328a20278d0b8310e319ec1e35a5b",
+    "reference": "2026-12-16 KST: Owner approved cargo insurance consolidation and independent tab-only mappings for logistics and insurance. Paired Master and User update with one manual signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
