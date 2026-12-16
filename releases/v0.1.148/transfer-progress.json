@@ -2,30 +2,30 @@
   "schema": 1,
   "planSha256": "401687c988ece5234c51ac86a8b8e1b675f5e39f1dfa4b4e5a6e1c9701e624f3",
   "sourceCommit": "25310c4f454cd1a7f1313f8b1ab653b3fe0f3ca8",
-  "previousHead": "fc9f1293aecf03995abcd50a08ce2ee896670a9d",
-  "stage": "transfer-incomplete",
-  "present": 72,
+  "previousHead": "74af22bf654003abe1b97f7392c6a770cd283c58",
+  "stage": "transfer-metadata-complete",
+  "present": 76,
   "total": 76,
   "committedPaths": [
     {
-      "path": "packages/v0.1.148/transfer/master-012.bin",
-      "sha": "279b6823f148073b08e35a28bbeffd1739940871",
-      "size": 64100
-    },
-    {
-      "path": "packages/v0.1.148/transfer/master-037.bin",
-      "sha": "48095f6cc8532b3339e9ef21e562fe7e7be310bc",
-      "size": 667375
-    },
-    {
-      "path": "packages/v0.1.148/transfer/user-000.bin",
-      "sha": "444a09fd59a70d8de2b90122863106183266726e",
+      "path": "packages/v0.1.148/transfer/user-010.bin",
+      "sha": "64d4edef08fe18f665853f7d02fba6a1739f6923",
       "size": 1800000
     },
     {
-      "path": "packages/v0.1.148/transfer/user-001.bin",
-      "sha": "a52ada73dca8eb5b890aaa06af9b820564f65ea2",
-      "size": 2482
+      "path": "packages/v0.1.148/transfer/user-011.bin",
+      "sha": "56293ded4d399a07b7971d1a8d7cb8bb2a63008b",
+      "size": 1800000
+    },
+    {
+      "path": "packages/v0.1.148/transfer/user-012.bin",
+      "sha": "afe54bf55eed4010f559d186844463e0bf81e8a9",
+      "size": 64103
+    },
+    {
+      "path": "packages/v0.1.148/transfer/user-037.bin",
+      "sha": "6adf84f20bcf2b2e9c3ba1236a72e76df9b51420",
+      "size": 647517
     }
   ],
   "archiveVerified": false,
