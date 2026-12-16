@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "0f5a59d106ee80ff05e744be5ea4bd22de9a2ec02090da1fa74202c608daeb5e",
+    "reference": "2026-12-16 KST: Owner approved the two-column work categories, reordered follow-up entries and matching inventory descriptions. Paired Master and User update with one manual signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
