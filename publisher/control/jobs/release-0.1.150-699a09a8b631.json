@@ -1,13 +1,5 @@
 {
   "schema": 1,
-  "paused": false,
-  "releaseAuthorization": {
-    "candidateFileSha256": "af7ab4c84746c42b84f56910e37c2544da2bad34854d0804f504d8802803e353",
-    "reference": "2026-12-17 KST: Owner approved AMOVINA BOM shading metadata, integrated checks, both Master and User update packages and a single manual signing request.",
-    "allowedStages": [
-      "public-stage",
-      "preflight",
-      "activate"
-    ]
-  }
+  "paused": true,
+  "releaseAuthorization": null
 }
