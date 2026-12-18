@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "4bbac8a64e2e3aae6b1862c07cba1897c2d7edd0ff4eebf3892512f4718c5521",
+    "reference": "2026-12-18 KST owner instruction to release the three verified Closed BOM modules and pending valuation menu rename for Master and User and activate a single joint signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
