@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "0501f65f9f5d000056ae3ce6c02d54dd6552ebab6ef4fcdc1654fd59d53b6b1d",
+    "reference": "2026-12-18 owner approval for the combined Master and User v0.1.152 update with review 1.1.8, the two company controls, the shipping table header and one joint signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
