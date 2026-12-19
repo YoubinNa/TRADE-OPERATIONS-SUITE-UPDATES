@@ -1,13 +1,5 @@
 {
   "schema": 1,
-  "paused": false,
-  "releaseAuthorization": {
-    "candidateFileSha256": "aa1f67facafcbfb377c75a02dbf89ba20bb0e2b71045a14ca9a00c8040015c94",
-    "reference": "Owner approved joint Master and User publication and signing request for New Liquidation Review 1.1.10 in this conversation on 2026-12-19.",
-    "allowedStages": [
-      "public-stage",
-      "preflight",
-      "activate"
-    ]
-  }
+  "paused": true,
+  "releaseAuthorization": null
 }
