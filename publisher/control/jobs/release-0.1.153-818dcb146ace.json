@@ -1,13 +1,5 @@
 {
   "schema": 1,
-  "paused": false,
-  "releaseAuthorization": {
-    "candidateFileSha256": "058e1cc19863e8a36972672cd7c50909559e44a2e88b7897732a095fe0b82f60",
-    "reference": "Owner explicitly authorized combined Master and User v0.1.153 including New Liquidation Review 1.1.9 and SUITE display improvements, deployment and one paired signing request on 2026-12-19.",
-    "allowedStages": [
-      "public-stage",
-      "preflight",
-      "activate"
-    ]
-  }
+  "paused": true,
+  "releaseAuthorization": null
 }
