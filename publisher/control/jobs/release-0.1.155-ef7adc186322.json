@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "d0c73401716df376d5059834b9a1b683c1ae7a69ff1483b9ea57c9ba9b6ada3a",
+    "reference": "Owner authorized paired Master and User v0.1.155 delivery and signing request for the Suite redesign and valuation tab, 2026-12-21.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
