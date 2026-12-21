@@ -1,13 +1,5 @@
 {
   "schema": 1,
-  "paused": false,
-  "releaseAuthorization": {
-    "candidateFileSha256": "b88d420ef8b6eec5873d51b79c0181d0eaa25afbc5bfdea95ca76ef9614878a8",
-    "reference": "Owner approved the Suite B design for home, directories and module screens, paired Master and User updates, and the combined signing request for v0.1.156 on 2026-12-21.",
-    "allowedStages": [
-      "public-stage",
-      "preflight",
-      "activate"
-    ]
-  }
+  "paused": true,
+  "releaseAuthorization": null
 }
