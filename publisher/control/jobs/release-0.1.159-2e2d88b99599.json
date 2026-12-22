@@ -1,13 +1,5 @@
 {
   "schema": 1,
-  "paused": false,
-  "releaseAuthorization": {
-    "candidateFileSha256": "77fb69f8f4e890214e6857f8415216310b77af6333d8eb56a0778f3f69265499",
-    "reference": "User approved paired Master and User preparation, deployment and signing request for New Liquidation Review 1.1.13 (528bd92d) and Materials & Products row details (cd568887) on 2026-12-22.",
-    "allowedStages": [
-      "public-stage",
-      "preflight",
-      "activate"
-    ]
-  }
+  "paused": true,
+  "releaseAuthorization": null
 }
