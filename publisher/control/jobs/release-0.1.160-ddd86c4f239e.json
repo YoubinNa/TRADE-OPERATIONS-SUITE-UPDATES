@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "ea1fe66834a7ad0ac0eb46c6572788f73ddbc1a11f28bd2610ccba476f12c067",
+    "reference": "Master explicitly requested the paired v0.1.160 update deployment and signing request for both 2026-12-23 handoffs: PDF 1.2.0 with shared equipment OCR and New Liquidation Review 1.1.14.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
