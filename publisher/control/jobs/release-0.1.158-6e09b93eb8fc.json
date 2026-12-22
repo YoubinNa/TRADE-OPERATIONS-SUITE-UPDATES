@@ -1,13 +1,5 @@
 {
   "schema": 1,
-  "paused": false,
-  "releaseAuthorization": {
-    "candidateFileSha256": "e65957c90e91e5cbef4bb818302eeb7cf8c6ba4264b26882830d527816e10549",
-    "reference": "Owner-authorized paired Master and User v0.1.158 deployment and signing request on 2026-12-22.",
-    "allowedStages": [
-      "public-stage",
-      "preflight",
-      "activate"
-    ]
-  }
+  "paused": true,
+  "releaseAuthorization": null
 }
