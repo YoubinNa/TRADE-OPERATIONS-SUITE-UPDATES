@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "83f75820b4b4af655ca624d3d726e96c0fe117c2ae5aa449dd31dd5914192b84",
+    "reference": "Master approved v0.1.164 progress UI deployment for both profiles and one joint signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
