@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "63d678c8628ffff1a9291f00b07f6321f62384a7b1f6d7b8b0b1bf6d4366a406",
+    "reference": "2026-12-24 Master approved the paired v0.1.162 chemical screening update for Master and User, public deployment and the joint signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
