@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "7de4acf4954d02fadc99c9801145dc3f622c213bd856f553cce625b95ca8caa3",
+    "reference": "2026-12-24 Master explicitly approved deployment of the Vietnam chemical screening UI and CAS suggestions update for Master and User and the joint signing request.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
