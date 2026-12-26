@@ -271,8 +271,10 @@
   "pairedModulesIdentical": true,
   "publicationGateCompiledAgainstActualOldAndNew": true,
   "productionSignaturePending": true,
-  "currentRequestActivated": false,
+  "currentRequestActivated": true,
   "stablePublished": false,
   "runUrl": "https://github.com/YoubinNa/TRADE-OPERATIONS-SUITE-UPDATES/actions/runs/51869150813",
-  "preflightElapsedSeconds": 41.625
+  "preflightElapsedSeconds": 41.625,
+  "requestReadyAt": "2026-12-26T00:24:43.964661+00:00",
+  "masterReleaseApprovedAt": "2026-12-24T08:29:03.807Z"
 }
