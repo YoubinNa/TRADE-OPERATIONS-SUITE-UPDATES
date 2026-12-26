@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "15c3ed43b6c487b2811b39c8ae5dbfdd7646aed29023d5c3c9eb035df6687bc3",
+    "reference": "2026-12-24 Master explicitly requested deployment of the approved stock dashboard update and a joint Master and User signing request after both profiles passed integration review.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
