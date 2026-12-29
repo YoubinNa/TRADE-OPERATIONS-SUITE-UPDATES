@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "625bd1f024db610438d93f693c08a1ad2efd083b1853ed896c36798f0d2dff83",
+    "reference": "Owner approved the SHIPPING MARK integration, paired Master and User v0.1.166 release and joint signing request on 2026-12-29.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
