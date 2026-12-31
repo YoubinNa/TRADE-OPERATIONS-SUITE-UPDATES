@@ -1,13 +1,5 @@
 {
   "schema": 1,
-  "paused": false,
-  "releaseAuthorization": {
-    "candidateFileSha256": "33b741da8b9494152785e308cb4bbdd7a1b74b059f877cfbe832d87620fefbf8",
-    "reference": "Owner approved the trade performance annual archive, paired Master and User v0.1.167 release and joint signing request on 2026-12-31.",
-    "allowedStages": [
-      "public-stage",
-      "preflight",
-      "activate"
-    ]
-  }
+  "paused": true,
+  "releaseAuthorization": null
 }
