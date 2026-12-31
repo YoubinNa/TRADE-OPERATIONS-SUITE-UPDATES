@@ -1,13 +1,5 @@
 {
   "schema": 1,
-  "paused": false,
-  "releaseAuthorization": {
-    "candidateFileSha256": "89ea7abe5ed61f26d5e948483f09a339e4a35da0050058a7dab1594072b0db45",
-    "reference": "Owner approved annual Vietnamese logistics cost reporting, the paired Master and User v0.1.168 deployment and the joint signing request on 2026-12-31.",
-    "allowedStages": [
-      "public-stage",
-      "preflight",
-      "activate"
-    ]
-  }
+  "paused": true,
+  "releaseAuthorization": null
 }
