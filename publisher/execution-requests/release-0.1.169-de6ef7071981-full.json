@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "request_id": "release-0.1.169-de6ef7071981-full",
+  "candidate": "publisher/candidates/v0.1.169.json",
+  "candidate_sha256": "18e73930a591bd40c39eb1b63aac542f33e7204ce646f32a0263ec71bb4034b7",
+  "operation": "full",
+  "job_id": "release-0.1.169-de6ef7071981"
+}
