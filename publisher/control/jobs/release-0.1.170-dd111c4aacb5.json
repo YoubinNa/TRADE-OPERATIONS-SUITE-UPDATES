@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "59afc22f29420b72bff693950908053dfdc6363e21f2985b8697443f29dd8e25",
+    "reference": "Owner approved AMOVINA REVIEW34 integration, the Master and User v0.1.170 paired release and one joint signing request on 2027-01-01.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
