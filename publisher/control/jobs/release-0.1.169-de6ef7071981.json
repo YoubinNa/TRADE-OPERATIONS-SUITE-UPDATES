@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "paused": false,
+  "releaseAuthorization": {
+    "candidateFileSha256": "18e73930a591bd40c39eb1b63aac542f33e7204ce646f32a0263ec71bb4034b7",
+    "reference": "Owner approved the combined Master and User update and joint signing request on 2027-01-01. Includes latest shared Home periods, both dashboard modules, two inventory upload views and in-place card reordering.",
+    "allowedStages": [
+      "public-stage",
+      "preflight",
+      "activate"
+    ]
+  }
+}
